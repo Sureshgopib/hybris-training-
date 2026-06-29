@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<process xmlns="http://www.hybris.de/xsd/processdefinition"
+         start="validateOrder"
+         name="simple-order-process"
+         processClass="de.hybris.platform.orderprocessing.model.OrderProcessModel">
+
+    <action id="validateOrder" bean="validateOrderAction">
+        <transition name="OK"      to="sendEmail" />
+        <transition name="INVALID" to="cancelOrder" />
+    </action>
+
+    <action id="sendEmail" bean="sendEmailAction">
+        <transition name="OK" to="success" />
+    </action>
+
+    <action id="cancelOrder" bean="cancelOrderAction">
+        <transition name="OK" to="failed" />
+    </action>
+
+    <end id="success" state="SUCCEEDED">Order confirmed.</end>
+    <end id="failed"  state="FAILED">Order cancelled.</end>
+
+</process>

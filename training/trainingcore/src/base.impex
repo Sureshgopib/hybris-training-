@@ -1,0 +1,35 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+$electronicsProductCatalog = electronicsProductCatalog
+$electronicsContentCatalog = electronicsContentCatalog
+$electronic-in-currencies = INR, USD, EUR, JPY, CNY
+$billingCountries = IN
+$deliveryCountries = IN, CN, BR
+
+INSERT_UPDATE currency; isocode[unique = true]; name[lang = en]; active; digits; symbol
+
+                      ; INR                   ; RUPEE          ; true  ; 4     ; ₹
+
+INSERT_UPDATE country; isocode[unique = true]; name; active
+                     ; IN                    ; India   ; true
+
+INSERT_UPDATE BaseStore; uid[unique = true]; name[lang = en]      ; catalogs(id)               ; currencies(isocode)       ; defaultCurrency(isocode); languages(isocode); defaultLanguage(isocode); deliveryModes(code)          ; paymentProvider
+                       ; electronics-ind   ; Electronics-Store IN ; $electronicsContentCatalog ; $electronic-in-currencies ; INR                     ; en                ; en                      ; standard-gross,premium-gross ; Mockup
+
+INSERT_UPDATE vendor; code[unique = true]; name[lang = en]
+                    ; electrovendors-in  ; Electronics-India
+
+INSERT_UPDATE warehouse; code[unique = true]; name[lang = en]; baseStores(uid) ; vendor(code)      ; default
+                       ; chennai            ; north-chennai  ; electronics-ind ; electrovendors-in ; true
+
+INSERT_UPDATE BaseStore; uid[unique = true]; warehouses(code)
+                       ; electronics-ind   ; chennai
+
+
+INSERT_UPDATE basestore; uid[unique = true]; billingCountries(isocode); deliveryCountries(isocode)
+                       ; electronics-ind   ; $billingCountries        ; $deliveryCountries
+
+INSERT_UPDATE cmssite; uid[unique = true]; name[lang = en]    ; active; channel(code); stores(uid)     ; defaultCatalog(id)         ; defaultLanguage(isocode); contentCatalogs(id)        ; defaultContentCatalog(id)  ; urlPatterns
+                     ; electronic-in     ; Electronic-site IN ; true  ; B2C          ; electronics-ind ; $electronicsProductCatalog ; en                      ; $electronicsContentCatalog ; $electronicsContentCatalog ; (?i)^https?://[^/]+(/[^?]*)?\in$
+

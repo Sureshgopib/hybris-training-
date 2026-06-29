@@ -1,0 +1,10 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+INSERT_UPDATE ServicelayerJob; code[unique = true]; springId
+                             ; maxordercronjob    ; maxOrderReportJobPerformable
+
+
+INSERT_UPDATE MaxOrderProductCronJob; code[unique = true]    ; startDate[dateformat = yyyy-MM-dd HH:mm:ss]; endDate[dateformat = yyyy-MM-dd HH:mm:ss]; totalOrderCount; job(code)       ; sessionLanguage(isoCode)[default = en]
+                                    ; maxorderproductcronjob ; 2026-02-23 00:00:00                        ; 2026-02-24 23:59:59                      ; 20             ; maxordercronjob ; ;
+

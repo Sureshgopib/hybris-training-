@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ Copyright (c) 2020 SAP SE or an SAP affiliate company. All rights reserved.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/aop
+           http://www.springframework.org/schema/aop/spring-aop.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:annotation-config/>
+
+    <context:component-scan base-package="org.training.v2.controllers"/>
+
+    <!-- Data Mapper Beans -->
+    <alias alias="dataMapper" name="defaultDataMapper"/>
+
+    <bean id="defaultDataMapper"
+          class="de.hybris.platform.webservicescommons.mapping.impl.DefaultDataMapper">
+        <property name="fieldSetBuilder" ref="fieldSetBuilder"/>
+    </bean>
+
+    <alias alias="fieldSetBuilder" name="defaultFieldSetBuilder"/>
+
+    <bean id="defaultFieldSetBuilder"
+          class="de.hybris.platform.webservicescommons.mapping.impl.DefaultFieldSetBuilder">
+        <property name="defaultRecurrencyLevel" value="4"/>
+        <property name="defaultMaxFieldSetSize" value="50000"/>
+        <property name="fieldSetLevelHelper" ref="fieldSetLevelHelper"/>
+    </bean>
+
+    <alias alias="fieldSetLevelHelper" name="defaultFieldSetLevelHelper"/>
+
+    <bean id="defaultFieldSetLevelHelper"
+          class="de.hybris.platform.webservicescommons.mapping.impl.DefaultFieldSetLevelHelper"/>
+
+
+    <!-- ✅ FieldSet Level Mapping — CustomWishListWsDTO -->
+    <bean id="customWishListWsDTOLevelMapping"
+          parent="fieldSetLevelMapping">
+        <property name="dtoClass"
+                  value="org.training.occ.dto.CustomWishListWsDTO"/>
+        <property name="levelMapping">
+            <map>
+                <entry key="BASIC"
+                       value="wishlistId,name"/>
+                <entry key="DEFAULT"
+                       value="wishlistId,name,description"/>
+                <entry key="FULL"
+                       value="wishlistId,name,description,
+                          isPublic,totalItems"/>
+            </map>
+        </property>
+    </bean>
+
+    <!-- ✅ FieldSet Level Mapping — CustomWishListEntryWsDTO -->
+<!--    <bean id="customWishListEntryWsDTOLevelMapping"-->
+<!--          class="de.hybris.platform.webservicescommons.mapping.config.DTOLevelMapping">-->
+<!--        <property name="dtoClass"-->
+<!--                  value="org.training.occ.dto.CustomWishListEntryWsDTO"/>-->
+<!--        <property name="levelMapping">-->
+<!--            <map>-->
+<!--                <entry key="BASIC"-->
+<!--                       value="productCode,productName"/>-->
+<!--                <entry key="DEFAULT"-->
+<!--                       value="productCode,productName,desiredQuantity"/>-->
+<!--                <entry key="FULL"-->
+<!--                       value="productCode,productName,desiredQuantity"/>-->
+<!--            </map>-->
+<!--        </property>-->
+<!--    </bean>-->
+
+    <!-- ✅ Field Mapping — CustomWishListData → CustomWishListWsDTO -->
+    <bean id="customWishListFieldMapper"
+          parent="fieldMapper">
+        <property name="sourceClass"
+                  value="org.training.facades.data.CustomWishListData"/>
+        <property name="destClass"
+                  value="org.training.occ.dto.CustomWishListWsDTO"/>
+        <property name="fieldMapping">
+            <map>
+                <entry key="wishlistId"   value="wishlistId"/>
+                <entry key="name"         value="name"/>
+                <entry key="description"  value="description"/>
+                <entry key="isPublic"     value="isPublic"/>
+                <entry key="totalItems"   value="totalItems"/>
+            </map>
+        </property>
+    </bean>
+
+    <!-- ✅ FieldSet Level Mapping — CustomWishListWsDTO -->
+<!--    <bean id="customWishListWsDTOLevelMapping"-->
+<!--          class="de.hybris.platform.webservicescommons.mapping.config.DTOLevelMapping">-->
+<!--        <property name="dtoClass" value="org.training.occ.dto.CustomWishListWsDTO"/>-->
+<!--        <property name="levelMapping">-->
+<!--            <map>-->
+<!--                <entry key="BASIC" value="wishlistId,name"/>-->
+<!--                <entry key="DEFAULT" value="wishlistId,name,description,isPublic,totalItems"/>-->
+<!--                <entry key="FULL" value="wishlistId,name,description,isPublic,totalItems"/>-->
+<!--            </map>-->
+<!--        </property>-->
+<!--    </bean>-->
+</beans>

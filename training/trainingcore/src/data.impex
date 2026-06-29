@@ -1,0 +1,127 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+INSERT_UPDATE ServicelayerJob; code[unique = true]; springId
+
+                             ; OrdersReportJob    ; OrdersReportJobPerformable
+
+INSERT_UPDATE OrdersReportCronJob; code[unique = true]; numberOfDays; reportEmail       ; exportFile; job(code);sessionLanguage(isoCode)[default=en]
+
+                                 ; OrderReportCronjob ; 30          ; lingesh@gmail.com ; hello all ; OrdersReportJob;
+
+
+
+#INSERT_UPDATE Trigger;cronjob(code)[unique=true];cronExpression
+#
+#                     ; myJavaOopsCustomCronJob; 0 0 0 * * ?
+
+INSERT_UPDATE Script;code[unique=true];content
+                     ;orderreport;"
+                     import de.hybris.platform.acceleratorservices.email.EmailService;
+import de.hybris.platform.acceleratorservices.email.impl.DefaultEmailService;
+import de.hybris.platform.acceleratorservices.model.email.EmailAddressModel;
+import de.hybris.platform.acceleratorservices.model.email.EmailAttachmentModel;
+import de.hybris.platform.acceleratorservices.model.email.EmailMessageModel;
+import de.hybris.platform.core.model.order.AbstractOrderEntryModel;
+import de.hybris.platform.core.model.order.OrderModel;
+import de.hybris.platform.core.model.user.AddressModel;
+import de.hybris.platform.cronjob.enums.CronJobResult;
+import de.hybris.platform.cronjob.enums.CronJobStatus;
+import de.hybris.platform.servicelayer.cronjob.AbstractJobPerformable;
+import de.hybris.platform.servicelayer.cronjob.PerformResult;
+import de.hybris.training.core.model.OrdersReportCronJobModel;
+import de.hybris.training.core.service.OrderReportService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.nio.file.Files;
+import java.io.File;
+import java.io.*;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
+import de.hybris.platform.servicelayer.search.FlexibleSearchService;
+import de.hybris.platform.servicelayer.search.FlexibleSearchQuery;
+import de.hybris.training.core.model.OrdersReportCronJobModel;
+
+def ordersReportService=spring.getBean('ordersReportService')
+def query = 'select {pk} from {cronjob} where {code}=?code'
+
+FlexibleSearchQuery flexi=new FlexibleSearchQuery(query)
+flexi.addParameters(code,'OrderReportCronjob');
+OrdersReportCronJobModel cronjob=(OrdersReportCronJobModel)flexibleSearchService.searchUnique(flexi).getResult()
+
+
+ss
+
+
+int days =cronjob.getNumberOfDays();
+
+        Date date = Date.from(
+                LocalDateTime.now()
+                        .minusDays(days)
+                        .atZone(ZoneId.systemDefault())
+                        .toInstant()
+        );
+
+
+        List<OrderModel> orders = ordersReportService.getOrdersModifiedBefore(date);
+
+        File csvFile = generateCsv(orders);
+  println 'File Generated'
+private File generateCsv(List<OrderModel> orders) {
+        try {
+
+            File file = File.createTempFile('orders-report', '.csv');
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+
+                writer.write('DeliveryMode,User,DeliveryAddress,TotalPrice,Delivery_Address,tax_Amt,description,productCode,productName');
+                writer.newLine();
+
+                for (OrderModel order : orders) {
+
+                    String deliveryMode = order.getDeliveryMode() != null ? order.getDeliveryMode().getCode() : '';
+
+                    String user = order.getUser() != null ? order.getUser().getUid() : '';
+
+                    String address = order.getDeliveryAddress() != null ? order.getDeliveryAddress().getStreetname() : '';
+                    double price = order.getTotalPrice() != null ? order.getTotalPrice() : 0.0;
+
+                    AddressModel deliveryaddress = order.getDeliveryAddress() != null ? order.getDeliveryAddress() : null;
+                    double taxamt = order.getTotalTax() != null ? order.getTotalTax() : 0.0;
+                    String description = order.getDescription() != null ? order.getDescription() : null;
+
+
+                    String productcode = '';
+                    String productname = '';
+                    if (order.getEntries() != null) {
+                        for (AbstractOrderEntryModel entry : order.getEntries()) {
+                            productcode = entry.getProduct() != null ? entry.getProduct().getCode() : '';
+                            productname = entry.getProduct() != null ? entry.getProduct().getName() : '';
+
+                            writer.write(deliveryMode + ',' + user + ',' + address + ',' + price + ',' + deliveryaddress + ',' + taxamt + ',' + description + ',' + productcode + ',' + productname);
+                            writer.newLine();
+                        }
+                    }
+
+
+                }
+            }
+          println 'File Generated'
+            return file;
+
+        } catch (IOException e) {
+            LOG.error('Error while writing CSV file', e);
+            return null;
+        }
+    }
+"
+
+INSERT_UPDATE ScriptingJob;code[unique=true];scriptURI
+             ;scriptingjob;model://orderreport
+
+
+INSERT_UPDATE cronjob;code[unique=true];job(code);sessionLanguage(isocode)[default=en];sessionCurrency(isocode)[default=USD]
+;crondata;scriptingjob;;

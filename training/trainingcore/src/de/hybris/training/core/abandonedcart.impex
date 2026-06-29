@@ -1,0 +1,8 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+INSERT_UPDATE ServicelayerJob; code[unique=true]; springId
+                             ; abandonedCartJob ; abandonedCartJobPerformable
+
+INSERT_UPDATE AbandonedCartJob; code[unique=true]; job(code); abandonedDays; fromAddress; toAddress
+                              ; abandonedCartCronJob ; abandonedCartJob ; 1 ; noreply@company.com ; business@company.com

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<process xmlns="http://www.hybris.de/xsd/processdefinition" start="validateShipment" name="shipment-notification-process"
+         processClass="de.hybris.platform.ordersplitting.model.ConsignmentProcessModel">
+
+    <action id="validateShipment" bean="validateShipmentAction">
+        <transition name="OK" to="waitForCarrierConfirmation"/>
+        <transition name="NOK" to="error"/>
+    </action>
+
+        <wait id="waitForCarrierConfirmation"
+              then="sendShipmentNotification"
+              prependProcessCode="false">
+            <event>${process.code}_CarrierConfirmed</event>
+        </wait>
+
+
+    <action id="sendShipmentNotification" bean="sendShipmentNotificationAction">
+        <transition name="OK" to="success"/>
+        <transition name="NOK" to="error"/>
+    </action>
+
+    <end id="error" state="ERROR">Shipment notification process failed</end>
+    <end id="success" state="SUCCEEDED">Shipment status send successfully</end>
+
+</process>

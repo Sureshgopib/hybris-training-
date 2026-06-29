@@ -1,0 +1,12 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+
+INSERT_UPDATE ServicelayerJob; code[unique = true] ; springId
+                             ; orderprocesscronjob ; orderProcessTriggerJobPerformable
+
+
+INSERT_UPDATE OrderProcessTriggerCronJob; code[unique = true]        ; job(code)           ; batchSize; processFromDate[dateformat = dd-MM-yyyy HH:mm:ss]; active; singleExecutable
+                                        ; orderProcessTriggerCronJob ; orderprocesscronjob ; 10       ; 25-02-2026  00:00:00                  ; true  ; false
+
+

@@ -1,0 +1,1088 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+ Copyright (c) 2019 SAP SE or an SAP affiliate company. All rights reserved.
+-->
+<items xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="items.xsd">
+
+    <collectiontypes>
+        <collectiontype code="GenderList" elementtype="Gender" autocreate="true" generate="true" type="list"/>
+        <collectiontype code="SwatchColorSet" elementtype="SwatchColorEnum" autocreate="true" generate="true"
+                        type="set"/>
+        <collectiontype code="prodsubSet" elementtype="ProdSub" autocreate="true" generate="false" type="set"/>
+        <collectiontype code="Productaddon" elementtype="Product" autocreate="true" generate="true" type="set"/>
+        <collectiontype code="OrderListCollection" elementtype="OrderList" autocreate="true" generate="false" type="list"/>
+        <collectiontype code="OrderSetCollection" elementtype="OrderSet" autocreate="true" generate="false" type="set"/>
+        <collectiontype code="tradeInCollection" elementtype="TradeInValues" generate="false" autocreate="true" type="list"/>
+    </collectiontypes>
+
+    <enumtypes>
+        <enumtype generate="true" code="SwatchColorEnum" autocreate="true" dynamic="true">
+            <value code="BLACK"/>
+            <value code="BLUE"/>
+            <value code="BROWN"/>
+            <value code="GREEN"/>
+            <value code="GREY"/>
+            <value code="ORANGE"/>
+            <value code="PINK"/>
+            <value code="PURPLE"/>
+            <value code="RED"/>
+            <value code="SILVER"/>
+            <value code="WHITE"/>
+            <value code="YELLOW"/>
+        </enumtype>
+        <enumtype code="ProdSub" autocreate="true" dynamic="true" generate="true">
+            <value code="GOLD" />
+            <value code="SILVER"/>
+            <value code="PLATINUM"/>
+        </enumtype>
+
+        <enumtype code="TradeInValues">
+            <value code="WATCH"></value>
+            <value code="MOBILE"></value>
+            <value code="TABLET"></value>
+            <value code="EARPHONES"></value>
+
+        </enumtype>
+
+        <enumtype code="TicketStatus">
+            <value code="OPEN"/>
+            <value code="IN_PROGRESS"/>
+            <value code="RESOLVED"/>
+            <value code="CLOSED"/>
+        </enumtype>
+
+        <enumtype code="TradeInStatus" autocreate="true" generate="true">
+            <value code="CREATED"/>
+            <value code="VALUED"/>
+            <value code="RECEIVED"/>
+            <value code="INSPECTED"/>
+            <value code="APPROVED"/>
+            <value code="REJECTED"/>
+            <value code="COMPLETED"/>
+        </enumtype>
+
+
+        <enumtype code="TradeInCondition" autocreate="true" generate="true">
+            <value code="LIKE_NEW"/>
+            <value code="GOOD"/>
+            <value code="FAIR"/>
+            <value code="POOR"/>
+            <value code="DAMAGED"/>
+        </enumtype>
+
+        <enumtype code="OrderList" autocreate="true" generate="true">
+            <value code="ELECTRONICS"/>
+            <value code="WIRED_ELECTRONICS"/>
+            <value code="TOYS"/>
+            <value code="HOME_APPLICATIONS"/>
+        </enumtype>
+
+        <enumtype code="OrderSet" autocreate="true" generate="true">
+        <value code="ELECTRONICS"/>
+        <value code="TOYS"/>
+        <value code="HOME_APPLICATIONS"/>
+        <value code="SPORTSKITS"/>
+        <value code="SANDALS"/>
+        <value code="FASHION"/>
+        </enumtype>
+
+        <enumtype code="GadgetType" autocreate="true" generate="true">
+            <value code="LAPTOP"/>
+            <value code="MOBILE"/>
+            <value code="TABLET"/>
+            <value code="WATCH"/>
+        </enumtype>
+
+        <enumtype code="LoanStatus" autocreate="true" dynamic="true">
+            <value code="SUBMITTED"/>
+            <value code="UNDER_REVIEW"/>
+            <value code="CREDIT_CHECK_PASSED"/>
+            <value code="CREDIT_CHECK_FAILED"/>
+            <value code="PENDING_APPROVAL"/>
+            <value code="APPROVED"/>
+            <value code="REJECTED"/>
+        </enumtype>
+
+        <enumtype code="LoanType" autocreate="true" dynamic="true">
+            <value code="PERSONAL"/>
+            <value code="HOME"/>
+            <value code="VEHICLE"/>
+            <value code="EDUCATION"/>
+        </enumtype>
+
+        <enumtype code="LoyaltyTier" autocreate="true" generate="true">
+
+            <value code="BRONZE"/>
+
+            <value code="SILVER"/>
+
+            <value code="GOLD"/>
+
+            <value code="PLATINUM"/>
+
+        </enumtype>
+
+    </enumtypes>
+    
+    
+    
+    <maptypes>
+        <maptype code="StringToStringMap"
+                 argumenttype="java.lang.String"
+                 returntype="java.lang.String" autocreate="true" generate="true"/>
+    </maptypes>
+
+
+
+    <relations>
+<!--        <relation code="Product2ProductAddOn" localized="false" generate="true" autocreate="true">-->
+<!--            <deployment table="product2productaddonacce" typecode="14900"/>-->
+<!--            <sourceElement type="Product" qualifier="products" cardinality="many">-->
+<!--                <modifiers read="true" write="true" optional="true" search="true"/>-->
+<!--            </sourceElement>-->
+<!--            <targetElement type="ProductAccessoriesAddOn" qualifier="productaccessoriesaddon" cardinality="many">-->
+<!--                <modifiers read="true" write="true" search="true" optional="true" partof="true" />-->
+<!--            </targetElement>-->
+<!--        </relation>-->
+
+
+<!--        <relation code="User2CustomerSupportTicketrel" localized="false" generate="true" autocreate="true">-->
+<!--            <sourceElement type="Customer" qualifier="customer" cardinality="one">-->
+<!--                <modifiers read="true" write="true" search="true" optional="false"/>-->
+<!--            </sourceElement>-->
+<!--            <targetElement type="CustomerSupportTicket" qualifier="customersupporttickets" cardinality="many">-->
+<!--            <modifiers read="true" write="true" search="true" optional="false" partof="true"/>-->
+<!--            </targetElement>-->
+<!--        </relation>-->
+
+<!--        <relation code="Order2CustomerSupportTicketRel" generate="true" localized="false">-->
+<!--            <sourceElement type="Order" qualifier="order" cardinality="one">-->
+<!--                <modifiers read="true" write="true" search="true" optional="true"/>-->
+<!--            </sourceElement>-->
+<!--            <targetElement type="CustomerSupportTicket" qualifier="customersupportticket" cardinality="many">-->
+<!--                <modifiers read="true" write="true" search="true" optional="true"/>-->
+<!--            </targetElement>-->
+<!--        </relation>-->
+
+<!--        <relation code="GadgetsTradeInRel" generate="true"  autocreate="true" localized="false">-->
+<!--            <deployment table="GadgetsTradeIn2OrderEnt" typecode="13404"/>-->
+<!--            <sourceElement   qualifier="orderEntries" type="OrderEntry"  cardinality="many">-->
+<!--                <modifiers read="true" write="true" search="true" optional="true"/>-->
+<!--            </sourceElement>-->
+<!--                <targetElement qualifier="gadgetstradeins" type="GadgetsTradeIn"  cardinality="many">-->
+<!--                <modifiers read="true" write="true" search="true" optional="true" />-->
+<!--                </targetElement>-->
+<!--            </relation>-->
+        </relations>
+
+
+    <itemtypes>
+
+        <!-- Add your item definitions here -->
+
+
+        <!-- TypeGroups are for structure of this file only -->
+
+        <typegroup name="Apparel">
+            <itemtype code="ApparelProduct" extends="Product"
+                      autocreate="true" generate="true"
+                      jaloclass="de.hybris.training.core.jalo.ApparelProduct">
+                <description>Base apparel product extension that contains additional attributes.</description>
+                <attributes>
+                    <attribute qualifier="genders" type="GenderList">
+                        <description>List of genders that the ApparelProduct is designed for</description>
+                        <modifiers/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+            <itemtype code="ApparelStyleVariantProduct" extends="VariantProduct"
+                      autocreate="true" generate="true"
+                      jaloclass="de.hybris.training.core.jalo.ApparelStyleVariantProduct">
+                <description>Apparel style variant type that contains additional attribute describing variant style.
+                </description>
+                <attributes>
+                    <attribute qualifier="style" type="localized:java.lang.String"
+                               metatype="VariantAttributeDescriptor">
+                        <description>Color/Pattern of the product.</description>
+                        <modifiers/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="swatchColors" type="SwatchColorSet">
+                        <description>A normalized color mapping to a standardized front-end navigable name.
+                        </description>
+                        <modifiers/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+
+
+            </itemtype>
+
+            <itemtype code="TradeInforDevices" extends="GenericItem" autocreate="true" generate="true">
+                <deployment table="TradeInforDevices" typecode="14000"/>
+                <attributes>
+                    <attribute qualifier="hasWarrantyPeriod" type="java.lang.Boolean">
+                        <persistence type="property">
+                        </persistence>
+                        <modifiers read="true" write="true" search="true" />
+                    </attribute>
+                    <attribute qualifier="deviceName" type="java.lang.String">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true"/>
+                    </attribute>
+                    <attribute qualifier="goodCondition" type="java.lang.Boolean">
+                        <modifiers read="true" write="true" search="true"/>
+                    </attribute>
+                    <attribute qualifier="storageCapacity" type="java.lang.Integer">
+                        <modifiers read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="imei" type="java.lang.Long">
+                        <modifiers read="true" write="false" search="true" unique="true" initial="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="brand" type="java.lang.String">
+                        <modifiers read="true" search="true" write="false" optional="false" initial="true"/>
+                    </attribute>
+                    <attribute qualifier="model" type="java.lang.String">
+                        <modifiers read="true" write="true" search="true" optional="false"/>
+                    </attribute>
+                    <attribute qualifier="mentionTheTypesForTradeIn" type="tradeInCollection">
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="deliveryTime" type="StringToStringMap">
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+
+                </attributes>
+
+            </itemtype>
+
+
+            <itemtype code="ApparelSizeVariantProduct" extends="ApparelStyleVariantProduct"
+                      autocreate="true" generate="true"
+                      jaloclass="de.hybris.training.core.jalo.ApparelSizeVariantProduct">
+                <description>Apparel size variant type that contains additional attribute describing variant size.
+                </description>
+                <attributes>
+                    <attribute qualifier="size" type="localized:java.lang.String"
+                               metatype="VariantAttributeDescriptor">
+                        <description>Size of the product.</description>
+                        <modifiers/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+
+            <itemtype code="ConsignmentProcess" autocreate="false" generate="false">
+                <attributes>
+                    <attribute qualifier="carrierStatus" type="java.lang.String">
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="trackingNumber" type="java.lang.String">
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+
+            <itemtype code="ProductSubscription"
+                      autocreate="true" generate="true">
+                <description>It shows that the customer has done the subscription or not</description>
+                <deployment table="ProductSubscription" typecode="14102"/>
+                <attributes>
+                    <attribute qualifier="subid" type="java.lang.Integer">
+                        <description>subscriptionID</description>
+                        <modifiers read="true" write="true" search="true" optional="false" initial="true" unique="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="subtype" type="ProdSub">
+                        <description>this is the type of subscription</description>
+                        <modifiers read="true" write="true" optional="false" initial="true" search="true"/>
+                        <persistence type="property" />
+                    </attribute>
+                    <attribute qualifier="ExpireDate" type="java.util.Date">
+                        <description>Checking whether the subscription is expired or not</description>
+                        <modifiers read="true" write="true" optional="false" initial="true" search="true" />
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+
+
+            <itemtype code="ProductAccessoriesAddOn" extends="GenericItem" autocreate="true" generate="true">
+                <description>This is the product addon TABLE </description>
+                <deployment table="ProductAccessoriesAddon" typecode="14500"/>
+                <attributes>
+                    <attribute qualifier="productAddOnId" type="java.lang.Integer">
+                        <description>This tells the productaddonId</description>
+                        <modifiers read="true" write="false" optional="false" initial="true" unique="true" search="true" />
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="accessories" type="Productaddon">
+                        <description>this tells does the product has an addon product or not</description>
+                        <modifiers read="true" write="true" initial="false" optional="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+<!--                    <attribute qualifier="accessprice" type="java.lang.Double">-->
+<!--                        <description>This tells the price of the  addon product </description>-->
+<!--                        <modifiers read="true" write="true" search="true" optional="true" initial="false"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+                </attributes>
+            </itemtype>
+            
+            <itemtype code="CustomerSupportTicket" extends="GenericItem" autocreate="true" generate="true">
+                <description>CustomerSupportTicket is the customer support ticket for the products they're going to purchase</description>
+                <deployment table="CustomerSupportTicket" typecode="14110" />
+                <attributes>
+                    <attribute qualifier="ticketid" type="java.lang.String">
+                        <modifiers read="true" write="false" initial="true" unique="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="subject" type="java.lang.String">
+                        <modifiers read="true" write="true" search="true" initial="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="description" type="java.lang.String">
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="status" type="TicketStatus">
+                        <modifiers read="true" write="true" initial="true" search="true" optional="false"/>
+                        <defaultvalue>OPEN</defaultvalue>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="createdTime" type="java.util.Date">
+                        <modifiers read="true" write="true" initial="true" optional="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+<!--            <itemtype code="OrderReview" extends="GenericItem" autocreate="true" generate="true">-->
+<!--                <description>OrderReview for the customer</description>-->
+<!--                <deployment table="OrderReview" typecode="14900" />-->
+<!--                <attributes>-->
+<!--                    <attribute qualifier="orderid" type="java.lang.Integer">-->
+<!--                        <modifiers read="true" write="false" initial="true" unique="true" search="true" optional="false"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                    <attribute qualifier="orderqty" type="java.lang.Integer">-->
+<!--                        <modifiers read="true" write="true" search="true" initial="true" optional="false"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                    <attribute qualifier="description" type="java.lang.String">-->
+<!--                        <modifiers read="true" write="true" search="true" optional="true"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                    <attribute qualifier="status" type="OrderStatus">-->
+<!--                        <modifiers read="true" write="true" initial="true" search="true" optional="false"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                    <attribute qualifier="createdTime" type="java.util.Date">-->
+<!--                        <modifiers read="true" write="true" initial="true" optional="true" search="true"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                </attributes>-->
+<!--            </itemtype>-->
+
+
+            <itemtype code="GadgetsTradeIn" extends="GenericItem" autocreate="true" generate="true">
+                <deployment table="GadgetsTradeIn" typecode="14115"/>
+                <attributes>
+                    <attribute qualifier="gadgetId" type="java.lang.Integer">
+                        <modifiers  read="true" write="true"  initial="true" unique="true" optional="false" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="gadgettype" type="GadgetType">
+                        <modifiers  read="true" write="true"  initial="true"  optional="false" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="brand" type="java.lang.String">
+                        <modifiers  read="true" write="true"  initial="true" optional="false" search="true" />
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="model" type="java.lang.String">
+                        <modifiers  read="true" write="true"  initial="true" optional="false" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="storageCapacity" type="java.lang.Integer">
+                        <modifiers  read="true" write="true"  initial="true" optional="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="color" type="java.lang.String">
+                        <modifiers  read="true" write="true"  initial="true" optional="false" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="imei" type="java.lang.Long">
+                        <modifiers  read="true" write="true"  initial="true" optional="true" unique="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="serial_number" type="java.lang.Long">
+                        <modifiers  read="true" write="true"  initial="true" optional="true" unique="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="RAM" type="java.lang.Integer">
+                        <modifiers  read="true" write="true"  initial="true" optional="true"  search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="deviceCondition" type="TradeInCondition">
+                        <modifiers  read="true" write="true"  initial="true" optional="false" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="estimatedValue" type="java.lang.Double">
+                        <modifiers  read="true" write="true"  initial="true" optional="false" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+
+            <itemtype code="Customer" autocreate="false" generate="false">
+                <attributes>
+                    <attribute qualifier="loyaltyPoints" type="java.lang.Integer">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" optional="true"/>
+                    </attribute>
+                    <attribute qualifier="loyaltyTier" type="java.lang.String">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" optional="true"/>
+                        <description>Stores the current loyalty tier of the customer (e.g., SILVER, GOLD, PLATINUM).</description>
+                    </attribute>
+                </attributes>
+            </itemtype>
+            
+            <itemtype code="LoyaltyRewardProcess" extends="BusinessProcess" autocreate="true" generate="true">
+                <attributes>
+                    <attribute qualifier="order" type="Order">
+                        <persistence type="property"/>
+                        <modifiers write="true" read="true" search="true" optional="false"/>
+                    </attribute>
+                    <attribute qualifier="rewardPointEarned" type="java.lang.Integer">
+                        <modifiers read="true" write="true" optional="true" search="true"/>
+                        <persistence type="property"/>
+                        <defaultvalue>Integer.valueOf(0)</defaultvalue>
+                    </attribute>
+                    <attribute qualifier="previousTier" type="LoyaltyTier">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                    </attribute>
+                    <attribute qualifier="newTier" type="LoyaltyTier">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                    </attribute>
+                    <attribute qualifier="tierUpgraded" type="java.lang.Boolean">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                        <defaultvalue>Boolean.FALSE</defaultvalue>
+                    </attribute>
+                    <attribute qualifier="calculatedRewardPoints" type="java.lang.Integer">
+                        <modifiers read="true" write="true" search="true"/>
+                    </attribute>
+                    <attribute qualifier="nextLoyaltyTier" type="java.lang.String">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" optional="true"/>
+                        <description>Holds the target loyalty tier name during processing.</description>
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+
+            <itemtype code="RetailProduct" autocreate="true" generate="true">
+                <deployment table="RetailProduct" typecode="13001"/>
+                <attributes>
+
+                    <!-- Branding -->
+                    <attribute qualifier="brand" type="java.lang.String">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false" unique="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Pricing -->
+                    <attribute qualifier="mrp" type="java.lang.Double">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="discountPercentage" type="java.lang.Double">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Marketing Flags -->
+                    <attribute qualifier="isNewArrival" type="java.lang.Boolean">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="isBestSeller" type="java.lang.Boolean">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Inventory -->
+                    <attribute qualifier="availableQuantity" type="java.lang.Integer">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Delivery -->
+                    <attribute qualifier="deliveryTimeInDays" type="java.lang.Integer">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Return-->
+                    <attribute qualifier="returnable" type="java.lang.Boolean">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="returnWindowDays" type="java.lang.Integer">
+                        <modifiers  read="true" write="true" initial="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+
+            <itemtype code="OrdersReportCronJob" extends="CronJob" autocreate="true" generate="true">
+                <attributes>
+
+                    <attribute qualifier="numberOfDays" type="java.lang.Integer">
+                        <modifiers read="true" write="true" search="true"  optional="false"/>
+                        <defaultvalue>Integer.valueOf(30)</defaultvalue>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="reportEmail" type="java.lang.String">
+                        <modifiers read="true" write="true" optional="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="exportFile" type="java.lang.String">
+                        <modifiers read="true" write="true" optional="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+            <itemtype code="Product" autocreate="false" generate="false">
+                <attributes>
+                    <attribute qualifier="limitedEdition" type="java.lang.Boolean">
+                        <modifiers read="true" write="true" initial="true" search="true" optional="true"/>
+                        <persistence type="property">
+                        </persistence>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+
+            <itemtype code="Customer" autocreate="false" generate="false">
+                <attributes>
+                    <attribute qualifier="mobileNumber" type="java.lang.String">
+                        <modifiers read="true" write="true" optional="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+            <itemtype code="MaxOrderProductCronJob" extends="CronJob" autocreate="true" generate="true">
+                <attributes>
+
+                    <attribute qualifier="totalOrderCount" type="java.lang.Integer">
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="startDate" type="java.util.Date">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                    </attribute>
+
+                    <attribute qualifier="endDate" type="java.util.Date">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                    </attribute>
+
+                </attributes>
+
+            </itemtype>
+
+
+
+            <itemtype code="OrderProcessingCronJob" extends="CompositeCronJob" generate="true" autocreate="true">
+
+                <attributes>
+
+                    <!-- Date range: process orders from this date -->
+                    <attribute qualifier="processFromDate" type="java.util.Date">
+                        <description>Process orders created from this date</description>
+                        <persistence type="property" />
+                        <modifiers optional="true" />
+                    </attribute>
+
+                    <!-- Date range: process orders until this date -->
+                    <attribute qualifier="processToDate" type="java.util.Date">
+                        <description>Process orders created until this date</description>
+                        <persistence type="property" />
+                        <modifiers optional="true" />
+                    </attribute>
+
+                    <!-- Max number of orders to process per run -->
+                    <attribute qualifier="batchSize" type="java.lang.Integer">
+                        <description>Max number of orders to process in one run</description>
+                        <persistence type="property" />
+                        <defaultvalue>Integer.valueOf(100)</defaultvalue>
+                        <modifiers optional="true" />
+                    </attribute>
+
+
+                    <!-- Flag to enable/disable email notification -->
+                    <attribute qualifier="sendNotification" type="java.lang.Boolean">
+                        <description>Send notification email after processing</description>
+                        <persistence type="property" />
+                        <defaultvalue>Boolean.FALSE</defaultvalue>
+                        <modifiers optional="true" />
+                    </attribute>
+
+                    <!-- Email to notify -->
+                    <attribute qualifier="notificationEmail" type="java.lang.String">
+                        <description>Email address to notify after job completion</description>
+                        <persistence type="property" />
+                        <modifiers optional="true" />
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+            <itemtype code="Product" generate="false" autocreate="false">
+                <attributes>
+                    <attribute qualifier="newarrival" type="java.lang.String">
+                        <modifiers read="true" write="true" search="true" initial="true" optional="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+            <itemtype code="AbandonedCartJob" extends="CronJob" autocreate="true" generate="true">
+                    <attributes>
+                        <!-- Number of days before a cart is considered abandoned -->
+                        <attribute qualifier="abandonedDays" type="java.lang.Integer">
+                            <persistence type="property"/>
+                            <defaultvalue>java.lang.Integer.valueOf(7)</defaultvalue>
+                            <modifiers read="true" write="true" search="true"/>
+                        </attribute>
+                        <!-- Business team email to send the report to -->
+                        <attribute qualifier="fromAddress" type="java.lang.String">
+                            <persistence type="property"/>
+                            <modifiers read="true" write="true" search="true" optional="true"/>
+                        </attribute>
+                        <attribute qualifier="toAddress" type="java.lang.String">
+                            <persistence type="property"/>
+                            <modifiers read="true" write="true" search="true" optional="true"/>
+                        </attribute>
+                    </attributes>
+                </itemtype>
+            
+            
+            
+            <itemtype code="ElectronicsProduct" extends="Product" autocreate="true" generate="true">
+                <attributes>
+                    <attribute qualifier="WarrantyMonths" type="java.lang.Integer">
+                        <modifiers read="true" search="true" write="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="warrantyDescription" type="Localized:java.lang.String">
+                        <modifiers read="true" write="true" optional="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="purchaseDate" type="java.util.Date">
+                        <description>Date when the product was purchased</description>
+                        <persistence type="property"/>
+                        <modifiers optional="true" read="true" write="true"/>
+                    </attribute>
+                    <attribute qualifier="isUnderWarranty" type="java.lang.Boolean">
+                        <persistence type="dynamic" attributeHandler="isUnderWarrantyHandler"/>
+                        <modifiers read="true" write="false" optional="true" search="false" />
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+
+
+            <itemtype code="OrderFulfilmentProcess" extends="BusinessProcess" autocreate="true" generate="true">
+                <attributes>
+                    <attribute qualifier="order" type="Order">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" optional="false"/>
+                    </attribute>
+                    <attribute qualifier="retryCount" type="java.lang.Integer">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true"  search="true" optional="true"/>
+                        <defaultvalue>Integer.valueOf(0)</defaultvalue>
+                    </attribute>
+                    <attribute qualifier="fraudCheckPassed" type="java.lang.Boolean">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" optional="true"/>
+                    </attribute>
+                    <attribute qualifier="paymentTransactionId" type="java.lang.String">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" optional="true" search="true"/>
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+
+
+
+            <!-- ? Core Loan Application Item -->
+            <itemtype code="LoanApplication" extends="GenericItem" autocreate="true" generate="true">
+
+                <deployment table="LoanApplications" typecode="14100"/>
+
+                <attributes>
+
+                    <!-- Basic Details -->
+                    <attribute qualifier="applicationNumber" type="java.lang.String">
+                        <modifiers initial="true" read="true" write="true" search="true" unique="true" optional="false"/>
+                        <persistence type="property"/>
+
+                    </attribute>
+
+                    <attribute qualifier="applicantName" type="java.lang.String">
+                        <modifiers initial="true" read="true" write="true" search="true" optional="false"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="applicantEmail" type="java.lang.String">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="applicantPhone" type="java.lang.String">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Loan Details -->
+                    <attribute qualifier="loanType" type="LoanType">
+                        <persistence type="property"/>
+                        <modifiers optional="false" read="true" write="true" search="true" initial="true"/>
+                    </attribute>
+
+                    <attribute qualifier="requestedAmount" type="java.lang.Double">
+                        <persistence type="property"/>
+                        <modifiers read="true" write="true" search="true" initial="true" optional="false"/>
+                    </attribute>
+
+                    <attribute qualifier="approvedAmount" type="java.lang.Double">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="tenureMonths" type="java.lang.Integer">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="interestRate" type="java.lang.Double">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Credit & Risk -->
+                    <attribute qualifier="creditScore" type="java.lang.Integer">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="riskScore" type="java.lang.Double">
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="annualIncome" type="java.lang.Double">
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Status & Tracking -->
+                    <attribute qualifier="loanStatus" type="LoanStatus">
+                        <persistence type="property"/>
+                        <defaultvalue>em().getEnumerationValue("LoanStatus","SUBMITTED")</defaultvalue>
+                    </attribute>
+
+                    <attribute qualifier="rejectionReason" type="java.lang.String">
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="managerComments" type="java.lang.String">
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Timestamps -->
+                    <attribute qualifier="submittedAt" type="java.util.Date">
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="approvedAt" type="java.util.Date">
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <attribute qualifier="disbursedAt" type="java.util.Date">
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Retry tracking -->
+                    <attribute qualifier="retryCount" type="java.lang.Integer">
+                        <persistence type="property"/>
+                        <defaultvalue>Integer.valueOf(0)</defaultvalue>
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+
+            <itemtype code="LoanApplicationProcess" extends="BusinessProcess" autocreate="true" generate="true">
+                <attributes>
+
+                    <!-- Link to the loan application -->
+                    <attribute qualifier="loanApplication" type="LoanApplication">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Track which step failed for reporting -->
+                    <attribute qualifier="failedStep" type="java.lang.String">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+
+                    <!-- Track overall retry count at process level -->
+                    <attribute qualifier="creditCheckRetries" type="java.lang.Integer">
+                        <modifiers initial="true" read="true" write="true" search="true"/>
+                        <persistence type="property"/>
+                        <defaultvalue>Integer.valueOf(0)</defaultvalue>
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+
+              <itemtype code="Vehicle" autocreate="true" generate="true">
+                  <deployment table="vehicles" typecode="15010"/>
+                  <attributes>
+                      <attribute qualifier="brand" type="java.lang.String">
+                          <modifiers initial="true" read="true" write="true" search="true"/>
+                          <persistence type="property"/>
+                      </attribute>
+                      <attribute qualifier="model" type="java.lang.String">
+                          <modifiers initial="true" read="true" write="true" search="true"/>
+                          <persistence type="property"/>
+                      </attribute>
+                  </attributes>
+
+                  <indexes>
+                      <index name="VehicleUniqueIndex" unique="true">
+                          <key attribute="brand"/>
+                          <key attribute="model"/>
+                      </index>
+                  </indexes>
+              </itemtype>
+
+
+            <itemtype code="ClientName"
+                      extends="GenericItem"
+                      autocreate="true"
+                      generate="true">
+                <deployment table="ClientName" typecode="15101"/>
+                <attributes>
+                    <attribute autocreate="true" qualifier="firstName" type="java.lang.String">
+                        <modifiers read="true" write="true" search="false" optional="true" />
+                        <persistence type="property" />
+                    </attribute>
+                    <attribute autocreate="true" qualifier="lastName" type="java.lang.String">
+                        <modifiers read="true" write="true" search="false" optional="true" />
+                        <persistence type="property" />
+                    </attribute>
+                    <attribute type="java.lang.String" qualifier="longName">
+                        <persistence type="dynamic" attributeHandler="NameAttributeHandlerClass"/>
+                        <modifiers read="true" write="true" optional="true" unique="false"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+            
+            
+            <itemtype code="CustomWishList" extends="Wishlist2" generate="true" autocreate="true">
+                <attributes>
+                    <attribute qualifier="WishlistId" type="java.lang.Integer">
+                        <modifiers read="true" write="true" search="true" />
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="isPublic" type="java.lang.Boolean">
+                        <modifiers search="true" read="true" write="true"/>
+                        <persistence type="property"/>
+                    </attribute>
+                    <attribute qualifier="totalItems" type="java.lang.Integer">
+                        <persistence type="property"/>
+                        <modifiers write="true" read="true" search="true"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+
+
+
+            <itemtype code="SimpleOrderProcess" extends="OrderProcess" generate="true" autocreate="true">
+
+                <description>Process model for simple order confirmation flow</description>
+
+                <attributes>
+
+                    <!-- Track validation failure reason -->
+                    <attribute qualifier="validationMessage" type="java.lang.String">
+                        <description>Reason why order validation failed</description>
+                        <persistence type="property" />
+                        <modifiers  read="true"  write="true" search="true" optional="true" />
+                    </attribute>
+
+                    <!-- Track email sent status -->
+                    <attribute qualifier="emailSent" type="java.lang.Boolean">
+                        <description>Whether confirmation email was sent</description>
+                        <persistence type="property" />
+                        <defaultvalue>Boolean.FALSE</defaultvalue>
+                        <modifiers read="true"  write="true" search="true" optional="true" />
+                    </attribute>
+
+                    <!-- Timestamp when process completed -->
+                    <attribute qualifier="processCompletedAt" type="java.util.Date">
+                        <description>Date and time the process completed</description>
+                        <persistence type="property" />
+                        <modifiers read="true"  write="true" search="true" optional="true" />
+                    </attribute>
+
+                </attributes>
+
+            </itemtype>
+
+
+            <!-- CronJob to trigger the business process -->
+            <itemtype code="OrderProcessTriggerCronJob"
+                      extends="CronJob"
+                      generate="true"
+                      autocreate="true">
+                <attributes>
+
+                    <!-- Process only orders from this date -->
+                    <attribute qualifier="processFromDate" type="java.util.Date">
+                        <persistence type="property" />
+                        <modifiers  read="true" write="true" search="true" optional="true" />
+                    </attribute>
+
+                    <!-- Max orders to process per run -->
+                    <attribute qualifier="batchSize" type="java.lang.Integer">
+                        <persistence type="property" />
+                        <defaultvalue>Integer.valueOf(10)</defaultvalue>
+                        <modifiers  read="true" write="true" search="true" optional="true" />
+                    </attribute>
+
+                </attributes>
+            </itemtype>
+
+
+        </typegroup>
+
+
+
+<!--            <itemtype code="CountryDetails" extends="GenericItem" autocreate="true"  generate="true">-->
+<!--                <deployment table="CountryItem" typecode="13112"/>-->
+<!--                <attributes>-->
+<!--                <attribute  qualifier="no_of_peoples" autocreate="true" type="java.lang.Integer">-->
+<!--                    <persistence type="property"/>-->
+<!--                    <modifiers read="true" write="true" search="true" optional="false"/>-->
+<!--                    <defaultvalue>Integer.valueOf(10000)</defaultvalue>-->
+<!--                </attribute>-->
+<!--                <attribute  qualifier="postalcode" autocreate="true" type="java.lang.Integer">-->
+<!--                    <persistence type="property"/>-->
+<!--                    <modifiers read="true" write="true" initial="true" search="true" optional ="false"/>-->
+<!--                </attribute>-->
+<!--            </attributes>-->
+<!--        </itemtype>-->
+<!--            -->
+<!--&lt;!&ndash;            <itemtype code="countryregion" extends="CountryDetails" generate="true" autocreate="true">&ndash;&gt;-->
+<!--                <attributes>-->
+<!--                    <attribute qualifier="postalcode" type="java.lang.long" redeclare="true" generate="true">-->
+<!--                        <modifiers read="true" write="true" search="true" initial="true" optional="false" unique="true"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                </attributes>-->
+<!--            </itemtype>-->
+
+
+
+<!--            <itemtype code="CartOrder"  generate="true" autocreate="true">-->
+<!--                <deployment table="CartOrder" typecode="13405"/>-->
+<!--                <attributes>-->
+<!--                    <attribute qualifier="product_name"  type="OrderListCollection">-->
+<!--                        <modifiers read="true" write="true"  initial="true" search="true"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                    <attribute  qualifier="sessionid" type="java.lang.Long">-->
+<!--                        <persistence type="property"/>-->
+<!--                        <modifiers read="true" write="true" search="true" initial="true"/>-->
+<!--                    </attribute>-->
+<!--                </attributes>-->
+<!--            </itemtype>-->
+
+
+<!--            <itemtype code="FirstOrder" extends="CartOrder" generate="true" autocreate="true">-->
+<!--                <attributes>-->
+<!--                    <attribute qualifier="product_name"   autocreate="true" redeclare="true" type="OrderSetCollection">-->
+<!--                        <modifiers read="true" write="true"  initial="true" search="true"/>-->
+<!--                        <persistence type="property"/>-->
+<!--                    </attribute>-->
+<!--                    <attribute  qualifier="sessionid"  autocreate="true" redeclare="true" type="java.lang.Integer" >-->
+<!--                        <persistence type="property"/>-->
+<!--                        <modifiers read="true" write="true" search="true" initial="true"/>-->
+<!--                    </attribute>-->
+<!--                </attributes>-->
+<!--            </itemtype>-->
+
+
+
+
+        <typegroup name="Electronics">
+            <itemtype code="ElectronicsColorVariantProduct" extends="VariantProduct"
+                      autocreate="true" generate="true"
+                      jaloclass="de.hybris.training.core.jalo.ElectronicsColorVariantProduct">
+                <description>Electronics color variant type that contains additional attribute describing variant color.
+                </description>
+                <attributes>
+                    <attribute qualifier="color" type="localized:java.lang.String"
+                               metatype="VariantAttributeDescriptor">
+                        <description>Color of the product.</description>
+                        <modifiers/>
+                        <persistence type="property"/>
+                    </attribute>
+                </attributes>
+            </itemtype>
+        </typegroup>
+    </itemtypes>
+
+
+</items>
+

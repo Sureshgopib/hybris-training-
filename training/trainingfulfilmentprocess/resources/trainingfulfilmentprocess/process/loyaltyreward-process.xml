@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<process xmlns="http://www.hybris.de/xsd/processdefinition"
+         name="loyaltyRewardProcess"
+         processClass="de.hybris.training.core.model.LoyaltyRewardProcessModel"
+         start="checkOrderEligibility">
+
+    <action id="checkOrderEligibility" bean="checkOrderEligibilityAction">
+        <transition name="ELIGIBLE" to="calculateRewardPoints"/>
+        <transition name="NOT_ELIGIBLE" to="failed"/>
+    </action>
+
+    <action id="calculateRewardPoints" bean="calculateRewardPointsAction">
+        <transition name="OK" to="creditPointsToAccount"/>
+        <transition name="ERROR" to="failed"/>
+    </action>
+
+    <action id="creditPointsToAccount" bean="creditPointsToAccount">
+        <transition name="OK" to="checkTierUpgrade"/>
+        <transition name="ERROR" to="failed"/>
+    </action>
+
+    <action id="checkTierUpgrade" bean="checkTierUpgradeAction">
+        <transition name="UPGRADE_NEEDED" to="upgradeLoyaltyTier"/>
+        <transition name="NO_UPGRADE" to="sendRewardEmail"/>
+    </action>
+
+    <action id="upgradeLoyaltyTier" bean="upgradeLoyaltyTierAction">
+        <transition name="OK" to="sendRewardEmail"/>
+        <transition name="ERROR" to="failed"/>
+    </action>
+
+    <action id="sendRewardEmail" bean="sendRewardEmailAction">
+        <transition name="OK" to="succeeded"/>
+        <transition name="ERROR" to="failed"/>
+    </action>
+
+    <!-- Corrected Wait Node: Uses transitions linked to events -->
+<!--    <wait id="waitForEmail">-->
+<!--        <case event="EMAIL_SENT">-->
+<!--        </case>-->
+<!--        <case event="EMAIL_FAILED">-->
+<!--            -->
+<!--        </case>-->
+<!--    </wait>-->
+
+    <end id="succeeded" state="SUCCEEDED">Loyalty reward points credited and email sent successfully.</end>
+    <end id="failed" state="FAILED">Loyalty reward process failed — order ineligible or email error.</end>
+
+</process>

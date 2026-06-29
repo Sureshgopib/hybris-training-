@@ -1,0 +1,119 @@
+# More details about versioning hybris at https://wiki.hybris.com/display/hybrisALF/gitignore+file
+.gradle
+gradle.properties
+
+# Folders to ignore, whatever the place they are
+.metadata
+classes
+
+# Hybris folders to ignore
+/build-tools/
+/c4c-integration/
+/hybris-Mobile-Apps-SDK/
+/hybris-sbg/
+/installer/
+/licenses/
+
+/hybris/log/
+/hybris/temp/
+/hybris/data/
+/hybris/config/
+/hybris/licenses/
+/hybris/sampleconfigurations/
+/environments/private/
+/hybris/bin/custom/cybs/cybersourcepayment/lib/
+
+# Filter only custom extension
+/hybris/bin/*
+!/hybris/bin/custom/
+
+# IDEs
+.idea
+idea-module-files
+*.iml
+**/eclipsebin/
+
+# Sonar scanner
+.scannerwork
+.sonar
+fortifycp.properties*
+scan.fpr
+
+
+# Filename patterns to ignore
+*.class
+build.xml
+!/build.xml
+Generated*.java
+platformhome.properties
+*testclasses.xml
+extensioninfo.xsd
+*hmc.jar
+hmc.xsd
+items.xsd
+beans.xsd
+ruleset.xml
+cengageapg.p12
+*.log
+
+*.bak
+gensrc
+**/.classpath
+**/.springBeans
+
+#  Addon specific copy folders
+**/_ui/addons
+**/views/addons
+**/tld/addons
+**/tags/addons
+**/messages/addons
+*_bof.jar
+
+
+wro_addons.xml
+**/web/addonsrc/
+**/web/commonwebsrc/
+**/web/webroot/WEB-INF/views/addons/
+**/web/webroot/WEB-INF/tags/addons/
+**/web/webroot/WEB-INF/tld/addons/
+**/web/webroot/WEB-INF/messages/addons/
+**/web/webroot/_ui/addons/
+**/web/webroot/_ui/responsive/common/js
+**/web/webroot/WEB-INF/_ui-src/addons/
+**/web/webroot/cmscockpit/
+**/web/webroot/cockpit/
+**/web/webroot/WEB-INF/lib/addon-*.jar
+
+**/_ui/responsive/theme-cengage/css/style.css
+**/_ui/responsive/theme-alpha
+**/_ui/responsive/theme-lambda
+
+
+
+#project specific
+config/own-config/99-local.properties
+hybris-platform
+
+#packaging plugin
+dist
+temp
+.DS_Store
+
+#fortify
+fortify/fortifycp.properties-e
+fortify/Exclude.args
+
+#whitesource
+#wss-unified-agent.config
+wss-unified-agent.jar
+whitesource/
+
+vulas/*.zip
+vulas/vulas-cli/*.jar
+vulas/vulas-cli/instr/*.jar
+vulas/vulas-cli/vulas/**/*
+vulas/vulas-cli/vulas-custom.properties.sample
+
+# project settings
+.project
+.settings/

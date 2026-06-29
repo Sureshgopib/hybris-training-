@@ -1,0 +1,11 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+$solrIndexedType = electronicsProductType
+
+INSERT_UPDATE SolrIndexedType; identifier[unique = true]; type(code)
+                             ; $solrIndexedType         ; Product
+
+
+INSERT_UPDATE SolrIndexedProperty; solrIndexedType(identifier)[unique = true]; name[unique = true]; type(code); currency[default = false]; localized[default = false]; multiValue[default = false]; useForSpellchecking[default = false]; useForAutocomplete[default = false]
+                                 ; $solrIndexedType                          ; newarrival         ; string    ;                          ;                           ;                            ;                                     ;

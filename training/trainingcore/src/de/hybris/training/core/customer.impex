@@ -1,0 +1,6 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+INSERT_UPDATE Customer; uid[unique = true]           ; groups(uid)   ; name
+                      ; christmascustomer@hybris.com ; customergroup ; Christmas Customer
+

@@ -1,0 +1,67 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+
+
+$solrFacetSearchConfigDescription = electronics Address Index
+$solrSearchIndexNamePrefix = electronics-address
+$solrFacetSearchConfigName = electronics-Address-Index
+$solrIndexedType = electronics-AddressType
+$indexLanguages = en
+$indexBaseSite = electronic-in
+
+INSERT_UPDATE SolrIndexedType; identifier[unique = true]; type(code)
+                             ; $solrIndexedType         ; Address
+
+INSERT_UPDATE SolrFacetSearchConfig; name[unique = true]        ; description                       ; indexNamePrefix            ; languages(isocode); solrServerConfig(name); solrSearchConfig(description); solrIndexConfig(name); solrIndexedTypes(identifier); enabledLanguageFallbackMechanism
+                                   ; $solrFacetSearchConfigName ; $solrFacetSearchConfigDescription ; $solrSearchIndexNamePrefix ; en                ; Default               ; Default                      ; Default              ; $solrIndexedType            ; false
+
+UPDATE BaseSite; uid[unique = true]; solrFacetSearchConfiguration(name)
+               ; $indexBaseSite    ; $solrFacetSearchConfigName
+
+# Non-facet properties
+INSERT_UPDATE SolrIndexedProperty; solrIndexedType(identifier)[unique = true]; name[unique = true]; type(code); sortableType(code); currency[default = false]; localized[default = false]; multiValue[default = false]; useForSpellchecking[default = false]; useForAutocomplete[default = false]
+                                 ; $solrIndexedType                          ; itemtype           ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; code               ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; building           ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; cellphone          ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; district           ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; email              ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; fax                ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; firstname          ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; lastname           ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; phone1             ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; phone2             ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; postalcode         ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; streetname         ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; streetnumber       ; string    ;                   ;                          ;                           ;                            ;                                     ;
+                                 ; $solrIndexedType                          ; town               ; string    ;                   ;                          ;                           ;                            ;                                     ;
+
+
+INSERT_UPDATE SolrIndexerQuery; solrIndexedType(identifier)[unique = true]; identifier[unique = true]    ; type(code); injectCurrentDate[default = true]; injectCurrentTime[default = true]; injectLastIndexTime[default = true]; query                               ; user(uid)
+                              ; $solrIndexedType                          ; $solrIndexedType-fullQuery   ; full      ;                                  ;                                  ; false                              ; "SELECT {a:PK} FROM {Address AS a}" ; anonymous
+                              ; $solrIndexedType                          ; $solrIndexedType-updateQuery ; update    ;                                  ;                                  ;                                    ; "
+SELECT DISTINCT tbl.pk, tbl.code FROM (
+    {{
+       SELECT DISTINCT {a:PK} AS pk, {a:streetname} AS code
+       FROM {Address AS a}
+       WHERE {a:modifiedtime} >= ?lastIndexTime
+    }}
+) tbl ORDER BY tbl.code
+"                                   ; anonymous
+
+
+INSERT_UPDATE SolrSearchQueryTemplate; name[unique = true]; indexedType(identifier)[unique = true]; ftsQueryBuilder
+                                     ; DEFAULT            ; $solrIndexedType                      ; defaultFreeTextQueryBuilder
+
+
+INSERT_UPDATE SolrSearchQueryProperty; indexedProperty(name, solrIndexedType(identifier))[unique = true]; facet[default = true]; includeInResponse[default = true]; searchQueryTemplate(name, indexedType(identifier))[unique = true][default = DEFAULT:$solrIndexedType];
+                                     ; firstname:$solrIndexedType                                       ;                      ;                                  ;
+                                     ; lastname:$solrIndexedType                                        ;                      ;                                  ;
+                                     ; email:$solrIndexedType                                           ;                      ;                                  ;
+                                     ; district:$solrIndexedType                                        ;                      ;                                  ;
+                                     ; streetname:$solrIndexedType                                      ;                      ;                                  ;
+
+INSERT_UPDATE SolrIndexerCronJob; code[unique = true]                  ; job(code)      ; singleExecutable; sessionLanguage(isocode); active; facetSearchConfig(name)    ; indexerOperation(code)
+                                ; fullElectronicsAddressIndexCronJob   ; solrIndexerJob ; false           ; en                      ; true  ; $solrFacetSearchConfigName ; full
+                                ; updateElectronicsAddressIndexCronJob ; solrIndexerJob ; false           ; en                      ; true  ; $solrFacetSearchConfigName ; update
+                                ; deleteElectronicsAddressIndexCronJob ; solrIndexerJob ; false           ; en                      ; true  ; $solrFacetSearchConfigName ; delete

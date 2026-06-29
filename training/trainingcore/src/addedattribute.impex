@@ -1,0 +1,7 @@
+UPDATE GenericItem[processor = de.hybris.platform.commerceservices.impex.impl.ConfigPropertyImportProcessor]; pk[unique = true]
+
+$solrIndexedType = apparel-ukProductType
+
+
+INSERT_UPDATE SolrIndexedProperty; solrIndexedType(identifier)[unique = true]; name[unique = true]; type(code); currency[default = false]; localized[default = false]; multiValue[default = false]; useForSpellchecking[default = false]; useForAutocomplete[default = false]
+                                 ; $solrIndexedType                          ; newarrival         ; string    ;                          ;                           ;                            ;                                     ;
